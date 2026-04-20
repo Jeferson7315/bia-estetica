@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bia Estética - Cuidando de Você</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --rosa-fundo: #fdf2f5;
+            --rosa-claro: #fbe6eb;
+            --rosa-borda: #f3d8dd;
+            --rosa-escuro: #c85a7c;
+            --rosa-texto: #b54a6a;
+            --dourado: #d8b26e;
+            --texto: #5a4b4e;
+            --sombra: rgba(200, 90, 124, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--rosa-fundo); 
+            background-image: radial-gradient(circle at top right, #ffffff 0%, var(--rosa-fundo) 100%);
+            color: var(--texto); 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        .fonte-cursiva { font-family: 'Great Vibes', cursive; color: var(--rosa-escuro); font-weight: normal; }
+
+        /* CABEÇALHO */
+        header { 
+            background-color: #FFFFFF; 
+            padding: 15px 50px; 
+            text-align: center; 
+            box-shadow: 0 4px 15px var(--sombra); 
+            z-index: 10; 
+            border-bottom: 2px solid var(--rosa-claro);
+        }
+        .logo { 
+            font-size: 42px; 
+            letter-spacing: 2px; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .logo:hover { transform: scale(1.02); }
+        .logo-sub { font-size: 1.1rem; color: var(--dourado); letter-spacing: 3px; text-transform: uppercase; }
+
+        /* ESTRUTURA PRINCIPAL */
+        .container-principal { display: flex; flex: 1; overflow: hidden; }
+
+        /* MENU LATERAL */
+        .sidebar { 
+            width: 320px; 
+            background-color: rgba(255, 255, 255, 0.9); 
+            border-right: 1px solid var(--rosa-borda); 
+            overflow-y: auto; 
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: 2px 0 10px var(--sombra); 
+        }
+        .sidebar h2 { 
+            padding: 25px 20px 15px 20px; 
+            font-size: 28px; 
+            text-align: center;
+            border-bottom: 1px dashed var(--rosa-borda); 
+            margin-bottom: 10px; 
+        }
+        
+        .menu-servicos { flex: 1; overflow-y: auto; padding-bottom: 20px; }
+        details { margin-bottom: 5px; }
+        summary { padding: 15px 20px; font-weight: 500; font-size: 1.1rem; cursor: pointer; list-style: none; transition: background 0.2s; color: var(--rosa-escuro); }
+        summary:hover { background-color: var(--rosa-claro); }
+        summary::-webkit-details-marker { display: none; }
+        
+        .lista-servicos { list-style: none; padding: 5px 0; }
+        .lista-servicos li { padding: 10px 20px 10px 45px; cursor: pointer; font-size: 0.95rem; border-left: 3px solid transparent; transition: 0.2s; position: relative; }
+        .lista-servicos li::before { content: "•"; color: var(--rosa-escuro); position: absolute; left: 28px; font-size: 1.2rem; line-height: 1; }
+        .lista-servicos li:hover, .lista-servicos li.ativo { background-color: var(--rosa-claro); border-left-color: var(--rosa-escuro); font-weight: 600; color: var(--rosa-escuro); }
+
+        /* SESSÃO DE CONTATO NA SIDEBAR */
+        .sidebar-contato { background-color: #FFFFFF; padding: 20px; border-top: 1px dashed var(--rosa-borda); margin-top: auto; }
+        .sidebar-contato h3 { color: var(--dourado); font-size: 1rem; margin-bottom: 15px; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+        .contato-item { display: flex; align-items: flex-start; margin-bottom: 12px; font-size: 0.85rem; line-height: 1.4; color: var(--texto); }
+        .contato-item span { margin-right: 10px; font-size: 1.1rem; color: var(--rosa-escuro); }
+
+        /* ESTILOS DAS REDES SOCIAIS */
+        .contato-redes { text-align: center; margin-top: 15px; border-top: 1px dashed var(--rosa-borda); padding-top: 15px; }
+        .contato-redes p { font-size: 0.85rem; color: var(--texto); margin-bottom: 12px; }
+        .btn-rede { 
+            display: inline-flex; align-items: center; justify-content: center; 
+            width: 38px; height: 38px; background-color: var(--rosa-claro); 
+            color: var(--rosa-escuro); border-radius: 50%; margin: 0 6px; 
+            text-decoration: none; font-size: 1.1rem; transition: 0.3s; 
+        }
+        .btn-rede:hover { background-color: var(--rosa-escuro); color: #FFF; transform: translateY(-3px); box-shadow: 0 4px 10px var(--sombra); }
+
+        /* ESTILO DO BOTÃO DE FEEDBACK */
+        .btn-feedback {
+            width: 100%; margin-top: 15px; padding: 12px; background-color: transparent;
+            border: 1.5px solid var(--rosa-escuro); color: var(--rosa-escuro);
+            border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.3s; font-family: 'Poppins', sans-serif;
+        }
+        .btn-feedback:hover { background-color: var(--rosa-escuro); color: #FFF; }
+
+        /* ÁREA DE CONTEÚDO (Centro da Tela) */
+        .conteudo-centro { flex: 1; padding: 40px 50px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+        
+        .box-apresentacao { 
+            width: 100%; max-width: 850px; background: #FFFFFF; padding: 50px; border-radius: 20px; 
+            box-shadow: 0 8px 30px var(--sombra); border: 1px solid var(--rosa-claro);
+            animation: fadeIn 0.5s ease-out; margin-bottom: 40px; position: relative;
+        }
+        .box-apresentacao::before { content: "🌸"; position: absolute; top: 20px; right: 20px; font-size: 24px; opacity: 0.5; }
+
+        .cat-tag { display: inline-block; background: var(--rosa-claro); color: var(--rosa-texto); padding: 6px 20px; border-radius: 30px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--rosa-borda); }
+        .servico-titulo { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--rosa-escuro); margin-bottom: 25px; text-align: center; line-height: 1.2; }
+        
+        .servico-descricao { font-size: 1.05rem; line-height: 1.8; color: var(--texto); text-align: left; }
+        .servico-descricao p { margin-bottom: 15px; }
+        .servico-descricao strong { color: var(--rosa-texto); font-weight: 600; }
+        
+        /* BOTÃO PRINCIPAL */
+        .btn-principal { 
+            background: linear-gradient(to right, #d16b88, #b84b68); color: #FFFFFF; padding: 15px 45px; 
+            text-decoration: none; border-radius: 30px; font-weight: 600; transition: 0.3s; 
+            display: inline-block; border: 2px solid #fff; cursor: pointer; font-size: 1.1rem; 
+            box-shadow: 0 4px 15px rgba(200, 90, 124, 0.4); margin-top: 30px; letter-spacing: 1px; font-family: 'Poppins', sans-serif;
+        }
+        .btn-principal:hover { background: linear-gradient(to right, #b84b68, #d16b88); transform: scale(1.02); box-shadow: 0 6px 20px rgba(200, 90, 124, 0.6); }
+
+        /* ESTILOS DE FORMULÁRIO (Usados no Modal e no Feedback) */
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.9rem; color: var(--rosa-escuro); }
+        .form-group input, .form-group select, .form-group textarea { 
+            width: 100%; padding: 12px; border: 1px solid var(--rosa-borda); border-radius: 10px; font-size: 1rem; color: var(--texto); background-color: var(--rosa-fundo); font-family: 'Poppins', sans-serif;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--rosa-escuro); background-color: #fff; }
+
+        /* MODAL */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: #FFF; width: 90%; max-width: 450px; border-radius: 20px; padding: 35px; position: relative; border: 2px solid var(--rosa-claro); box-shadow: 0 10px 40px rgba(0,0,0,0.1);}
+        .fechar { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: var(--rosa-borda); transition: 0.2s;}
+        .fechar:hover { color: var(--rosa-escuro); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .container-principal { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--rosa-borda); height: auto; }
+            .menu-servicos { max-height: 280px; overflow-y: auto; }
+            .conteudo-centro { padding: 20px; }
+            .box-apresentacao { padding: 30px 20px; }
+            .servico-titulo { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="fonte-cursiva logo" onclick="mostrarHome()" title="Ir para a página inicial">Bia Estética</div>
+        <div class="logo-sub">✨ Nossos Serviços ✨</div>
+    </header>
+
+    <div class="container-principal">
+        <aside class="sidebar">
+            <h2 class="fonte-cursiva">Especialidades</h2>
+            
+            <div class="menu-servicos">
+                <details open>
+                    <summary>✨ Camuflagem Estética</summary>
+                    <ul class="lista-servicos">
+                        <li onclick="mostrarServico('Camuflagem Estética', 'Olheiras', this)">Olheiras</li>
+                        <li onclick="mostrarServico('Camuflagem Estética', 'Cicatrizes', this)">Cicatrizes</li>
+                        <li onclick="mostrarServico('Camuflagem Estética', 'Estrias', this)">Estrias</li>
+                    </ul>
+                </details>
+
+                <details open>
+                    <summary>🌸 Facial</summary>
+                    <ul class="lista-servicos">
+                        <li onclick="mostrarServico('Facial', 'Limpeza de pele', this)">Limpeza de pele</li>
+                        <li onclick="mostrarServico('Facial', 'Máscaras', this)">Máscaras</li>
+                        <li onclick="mostrarServico('Facial', 'Peeling Químico', this)">Peeling Químico</li>
+                        <li onclick="mostrarServico('Facial', 'Peeling de Diamante 💎', this)">Peeling de Diamante 💎</li>
+                        <li onclick="mostrarServico('Facial', 'Drenagem Linfática Facial', this)">Drenagem Linfática</li>
+                        <li onclick="mostrarServico('Facial', 'Rádio Frequência Facial', this)">Rádio Frequência</li>
+                        <li onclick="mostrarServico('Facial', 'Design de Sobrancelhas', this)">Design de Sobrancelhas</li>
+                        <li onclick="mostrarServico('Facial', 'Depilação (Cera | Laser)', this)">Depilação (Cera | Laser)</li>
+                    </ul>
+                </details>
+
+                <details open>
+                    <summary>💆‍♀️ Corporal</summary>
+                    <ul class="lista-servicos">
+                        <li onclick="mostrarServico('Corporal', 'Massagens', this)">Massagens</li>
+                        <li onclick="mostrarServico('Corporal', 'Drenagem Linfática', this)">Drenagem Linfática</li>
+                        <li onclick="mostrarServico('Corporal', 'Drenagem + Manta Térmica', this)">Drenagem + Manta Térmica</li>
+                        <li onclick="mostrarServico('Corporal', 'Modeladora personalizada', this)">Modeladora personalizada</li>
+                        <li onclick="mostrarServico('Corporal', 'Relaxante', this)">Relaxante</li>
+                        <li onclick="mostrarServico('Corporal', 'Lipocavitação + Rádio Frequência', this)">Lipocavitação + Rádio</li>
+                        <li onclick="mostrarServico('Corporal', 'Banho de Lua 🌙', this)">Banho de Lua 🌙</li>
+                        <li onclick="mostrarServico('Corporal', 'Depilação Corporal', this)">Depilação (Cera/Laser)</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="sidebar-contato">
+                <h3>Agende sua avaliação</h3>
+                <div class="contato-item">
+                    <span>📞</span>
+                    <div>
+                        <strong>WhatsApp:</strong><br>
+                        (11) 96140-9242
+                    </div>
+                </div>
+                <div class="contato-item">
+                    <span>✉️</span>
+                    <div>
+                        <strong>E-mail:</strong><br>
+                        <a href="mailto:seuespacolindamulher@gmail.com" style="color: var(--texto); text-decoration: none;">seuespacolindamulher@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contato-item">
+                    <span>📍</span>
+                    <div>
+                        <strong>Endereço:</strong><br>
+                        Rua Brilhante, 106<br>
+                        Jardim dos Camargos<br>
+                        Barueri - SP, 06410-100
+                    </div>
+                </div>
+
+                <div class="contato-redes">
+                    <p>Veja resultados reais e siga-nos!</p>
+                    <a href="#" class="btn-rede" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="btn-rede" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn-rede" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+
+                <button class="btn-feedback" onclick="mostrarFeedback()"><i class="fas fa-star" style="margin-right: 5px;"></i> Avalie nosso serviço</button>
+            </div>
+        </aside>
+
+        <main class="conteudo-centro" id="areaConteudo">
+            <div class="box-apresentacao" style="text-align: center;">
+                <h2 class="fonte-cursiva" style="font-size: 3.5rem; color: var(--rosa-escuro); margin-bottom: 15px;">Realce sua beleza!</h2>
+                <p class="servico-descricao" style="text-align: center; font-size: 1.2rem; color: var(--rosa-texto);">
+                    ✨ Cuide de você! Selecione um tratamento no menu lateral para descobrir os benefícios de cada procedimento e agendar o seu momento especial conosco.
+                </p>
+                <img src="Bia.png" alt="Bia Estética" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-top: 30px; box-shadow: 0 5px 20px var(--sombra); border: 4px solid #fff;">
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modalAgendamento">
+        <div class="modal-content">
+            <span class="fechar" onclick="fecharModal()">&times;</span>
+            <h3 class="fonte-cursiva" style="margin-bottom: 5px; font-size: 2.2rem; text-align: center;">Seu Horário</h3>
+            <p style="font-size: 0.95rem; color: #888; margin-bottom: 25px; text-align: center;">Procedimento:<br><strong id="resumoModalForm" style="font-size: 1.1rem; color: var(--rosa-escuro);"></strong></p>
+            
+            <form id="formFinal">
+                <div class="form-group">
+                    <label>Seu Nome Completo:</label>
+                    <input type="text" id="inputNome" required placeholder="Ex: Maria Silva">
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp:</label>
+                    <input type="tel" id="inputWhats" required placeholder="(11) 90000-0000">
+                </div>
+                <div class="form-group">
+                    <label>Data e Horário:</label>
+                    <input type="datetime-local" id="inputData" required>
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="btn-principal" style="width: 100%; margin-top: 15px;" id="btnSubmit">📞 Confirmar Solicitação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const descricoesServicos = {
+            "Olheiras": "<p>A camuflagem de olheiras é uma técnica inovadora de micropigmentação estética. Através da aplicação de pigmentos no tom exato da sua pele, conseguimos criar uma película protetora que neutraliza o tom escuro abaixo dos olhos.</p><p><strong>Como funciona:</strong> Diferente de uma tatuagem comum, utilizamos tintas específicas para a sensibilidade do rosto. O resultado é extremamente natural, agindo como um 'corretivo permanente'.</p><p><strong>Benefícios:</strong> Devolve a leveza e a vivacidade ao seu olhar, eliminando a necessidade diária de maquiagens pesadas para esconder o cansaço.</p>",
+            "Cicatrizes": "<p>Nossa camuflagem de cicatrizes é focada em restaurar não apenas a pele, mas também a sua autoestima. Trabalhamos com cicatrizes resultantes de cirurgias, acidentes ou procedimentos estéticos prévios.</p><p><strong>O Procedimento:</strong> Realizamos um estudo de colorimetria profundo para encontrar o tom exato da sua pele. Em seguida, depositamos o pigmento na área afetada, tornando a diferença de coloração praticamente imperceptível.</p><p><strong>Para quem é indicado:</strong> Pessoas com cicatrizes já clareadas (brancas ou mais claras que a pele ao redor) e que já tenham completado o ciclo de cicatrização (mínimo de 1 ano).</p>",
+            "Estrias": "<p>A camuflagem de estrias é um dos nossos procedimentos mais procurados. É a solução definitiva para o constrangimento causado pelas marcas de estiramento da pele, seja no abdômen, glúteos, coxas ou seios.</p><p><strong>A Técnica:</strong> O procedimento não trata a causa, mas sim a consequência estética. Ao igualar a cor da estria branca com a cor da sua pele saudável, criamos uma ilusão de ótica que esconde as marcas.</p><p><strong>Vantagem Extra:</strong> O próprio estímulo da agulha durante o procedimento promove uma indução natural de colágeno, melhorando também a textura da estria tratada.</p>",
+            "Limpeza de pele": "<p>A limpeza de pele profunda é o primeiro passo para qualquer tratamento facial de sucesso. Nosso protocolo é desenvolvido para remover impurezas, sujidades diárias, cravos (comedões) e miliuns de forma segura e indolor.</p><p><strong>O Passo a Passo:</strong> Iniciamos com higienização e esfoliação, seguida de emoliência com vapor de ozônio para abrir os poros. Realizamos a extração minuciosa e finalizamos com alta frequência bactericida e uma máscara calmante.</p><p><strong>Resultados:</strong> Previne o envelhecimento precoce, controla a oleosidade, evita o surgimento de acne e deixa a pele preparada para absorver melhor seus cosméticos em casa.</p>",
+            "Máscaras": "<p>Oferecemos um verdadeiro spa para o seu rosto através das nossas máscaras faciais de alto desempenho. Cada pele tem uma necessidade única, e nossos protocolos são 100% personalizados após a avaliação no consultório.</p><p><strong>Opções Disponíveis:</strong> Trabalhamos com máscaras de Ouro (rejuvenescimento e luminosidade), Vitamina C (antioxidante e clareadora), Argilas enriquecidas (detox e controle de oleosidade), entre outras.</p><p><strong>Indicação:</strong> Ideal para quem busca resultados imediatos de hidratação, nutrição e viço, perfeito para fazer antes de eventos especiais ou como manutenção mensal.</p>",
+            "Peeling Químico": "<p>O Peeling Químico é o segredo para uma pele renovada e sem manchas. Utilizamos uma combinação de ácidos seguros (como ácido salicílico, glicólico ou mandélico) adaptados ao seu biotipo cutâneo.</p><p><strong>O que ele faz:</strong> O ácido provoca uma descamação controlada da epiderme, forçando o corpo a produzir uma pele nova, rica em colágeno e muito mais uniforme.</p><p><strong>Benefícios Comprovados:</strong> É excelente para o clareamento de melasma e manchas solares, secagem de acne ativa, suavização de cicatrizes de acne e atenuação de linhas finas de expressão.</p>",
+            "Peeling de Diamante 💎": "<p>Conhecido como o 'peeling físico', o Peeling de Diamante é um procedimento de microesfoliação mecânica e indolor. Através de uma ponteira diamantada acoplada a um equipamento de sucção, removemos a camada de células mortas do rosto.</p><p><strong>Vantagens:</strong> Diferente do peeling químico, ele não causa descamação severa nem exige tempo de recuperação em casa. Você sai da clínica com a pele lisa e pode retornar à sua rotina imediatamente.</p><p><strong>Resultados:</strong> Promove um afinamento da pele, desobstrui os poros, estimula a produção celular e devolve o brilho natural e saudável do rosto logo na primeira sessão.</p>",
+            "Drenagem Linfática Facial": "<p>A drenagem linfática facial é uma massagem com movimentos extremamente leves, rítmicos e precisos. Seu principal objetivo é estimular o sistema linfático a eliminar os líquidos retidos entre as células.</p><p><strong>Indicações:</strong> É altamente recomendada para o pós-operatório de cirurgias faciais (como rinoplastia ou bichectomia), pois acelera a absorção de edemas e hematomas.</p><p><strong>Efeito Estético:</strong> Mesmo sem cirurgia, é maravilhosa para reduzir o inchaço matinal, atenuar bolsas abaixo dos olhos e afinar visivelmente os contornos do rosto.</p>",
+            "Rádio Frequência Facial": "<p>A Rádio Frequência é o tratamento padrão-ouro para quem busca o rejuvenescimento facial sem agulhas. O equipamento emite ondas eletromagnéticas que aquecem as camadas mais profundas da pele (chegando a cerca de 40ºC).</p><p><strong>Mecanismo de Ação:</strong> Esse calor intenso e controlado causa a contração imediata das fibras de colágeno existentes e estimula os fibroblastos a produzirem novo colágeno e elastina nos dias seguintes.</p><p><strong>Resultados:</strong> Combate agressivamente a flacidez do rosto e do pescoço, reduz a papada e promove um efeito 'lifting' duradouro e progressivo ao longo das sessões.</p>",
+            "Design de Sobrancelhas": "<p>A sua sobrancelha é a moldura do seu rosto. Nosso design não utiliza moldes prontos; aplicamos técnicas de visagismo facial para desenhar a sobrancelha respeitando a simetria natural dos seus traços.</p><p><strong>O Processo:</strong> Realizamos o mapeamento com linha, a epilação (limpeza dos fios) com precisão e oferecemos opções de finalização para preencher falhas.</p><p><strong>Complementos:</strong> Você pode optar pela finalização com Henna para um efeito de maquiagem mais marcante e duradouro, ou tintura específica para fios brancos.</p>",
+            "Depilação (Cera | Laser)": "<p>A pele do rosto exige um cuidado extra na hora da remoção dos pelos. Oferecemos métodos higiênicos e seguros para garantir que a sua pele não sofra com irritações, foliculite ou manchas escuras (frequentes no uso de lâminas).</p><p><strong>Opções Personalizadas:</strong> Escolha entre a Depilação com Cera (rápida, remove o pelo pela raiz e retarda o crescimento) ou o Laser (tecnologia que destrói a raiz do pelo de forma definitiva ao longo das sessões).</p><p><strong>Áreas Atendidas:</strong> Buço, queixo, costeletas ou face completa (full face).</p>",
+            "Massagens": "<p>Reserve um momento exclusivo para se desconectar do mundo e reconectar consigo mesma. Nossas sessões de massagem corporal são verdadeiras terapias aplicadas para o seu bem-estar absoluto.</p><p><strong>Técnica:</strong> Nossas profissionais utilizam manobras precisas, pressão ajustada ao seu conforto e óleos essenciais que potencializam o relaxamento.</p><p><strong>Benefícios:</strong> Alivia rapidamente dores musculares provocadas por má postura ou exercícios, desfaz nódulos de tensão (especialmente nos ombros e pescoço) e reduz os níveis de cortisol (hormônio do estresse).</p>",
+            "Drenagem Linfática": "<p>A Drenagem Linfática corporal é essencial para quem sofre com a sensação de pernas pesadas e inchaço no final do dia. É uma massagem de toques muito suaves, que empurra o excesso de líquido corporal para os gânglios linfáticos.</p><p><strong>Gestantes e Pós-Operatório:</strong> É o procedimento mais seguro e indicado para aliviar o inchaço típico da gravidez (após liberação médica) e fundamental para acelerar a recuperação de cirurgias plásticas como a lipoaspiração.</p><p><strong>Efeito Detox:</strong> Melhora a circulação sanguínea, oxigena os tecidos e ajuda a reduzir o aspecto da celulite relacionada à retenção de líquidos.</p>",
+            "Drenagem + Manta Térmica": "<p>Um protocolo corporal poderoso que une a massagem terapêutica à termoterapia. A manta térmica eleva a temperatura corporal de forma segura, gerando um calor profundo.</p><p><strong>Como Funciona:</strong> O calor da manta dilata os vasos sanguíneos e promove uma sudorese intensa, ativando o metabolismo. Em seguida, a drenagem linfática manual entra para varrer e eliminar as toxinas liberadas.</p><p><strong>Grandes Benefícios:</strong> É um excelente protocolo detox, promove relaxamento muscular profundo devido ao calor, e atua de forma muito eficaz na redução de medidas e melhora no grau das celulites.</p>",
+            "Modeladora personalizada": "<p>Se o seu objetivo é redefinir o contorno do seu corpo, a Massagem Modeladora é a escolha certa. Diferente da drenagem (que é leve), a modeladora utiliza manobras vigorosas, rápidas e firmes.</p><p><strong>Foco de Ação:</strong> Atuamos diretamente nas áreas com maior acúmulo de gordura localizada, como abdômen, flancos, culotes, pernas e braços.</p><p><strong>O que esperar:</strong> Ela ajuda a 'quebrar' a cadeia de gordura e aumentar a circulação local. Os resultados incluem a redução de medidas, diminuição drástica da celulite e curvas mais delineadas.</p>",
+            "Relaxante": "<p>A Massagem Relaxante é um convite ao alívio do estresse diário. O ambiente é preparado com luz baixa, música ambiente e temperatura agradável para proporcionar uma experiência sensorial completa.</p><p><strong>O Procedimento:</strong> Realizamos movimentos de deslizamento superficial e profundo contínuos por todo o corpo, utilizando cremes ou óleos aromáticos e altamente hidratantes.</p><p><strong>Saúde Mental e Física:</strong> Estimula a liberação de endorfina e ocitocina (hormônios da felicidade), melhorando a qualidade do sono, diminuindo a ansiedade e aliviando a exaustão física.</p>",
+            "Lipocavitação + Rádio Frequência": "<p>A dupla imbatível da estética corporal de alta tecnologia! Este combo foi desenhado para quem precisa de resultados potentes contra a gordura e a flacidez na mesma região (como a barriga pós-parto, por exemplo).</p><p><strong>Lipocavitação (A Lipo sem cortes):</strong> Um ultrassom potente que cria bolhas de ar dentro da célula de gordura, fazendo-a se romper. A gordura é liberada e metabolizada pelo organismo.</p><p><strong>Rádio Frequência:</strong> Entra logo em seguida emitindo calor profundo para encolher as fibras de sustentação da pele e produzir muito colágeno, garantindo que a área tratada não fique flácida após a perda da gordura.</p>",
+            "Banho de Lua 🌙": "<p>Muito além de apenas descolorir os pelos do corpo, o nosso Banho de Lua é um tratamento corporal completo para deixar a sua pele iluminada, macia e profundamente nutrida.</p><p><strong>O Ritual:</strong> Começamos com a proteção da pele para evitar o pinicamento e a ardência. Aplicamos o descolorante (que deixa os pelos com um dourado lindo e uniforme). Após a remoção, fazemos uma esfoliação corporal revigorante para remover células mortas.</p><p><strong>Finalização:</strong> Encerramos com uma hidratação intensa, deixando a pele com um toque acetinado e um aroma maravilhoso. Perfeito para o verão ou antes de viagens para a praia!</p>",
+            "Depilação Corporal": "<p>Mantenha sua pele sempre lisa e higienizada com nossos métodos de depilação corporal avançada, disponíveis para pernas, axilas, virilha e costas.</p><p><strong>Opção 1: Cera Quente.</strong> Trabalhamos com ceras elásticas de baixa fusão que dilatam os poros e reduzem o desconforto. Remove o pelo pela raiz, enfraquecendo o crescimento e mantendo a pele lisa por até 20 dias.</p><p><strong>Opção 2: Laser Diodo Fiber Evo.</strong> A tecnologia padrão ouro para a remoção definitiva dos pelos. O feixe de luz viaja pelo pigmento do pelo até destruir a raiz. É rápido, seguro para diversos tons de pele e resolve problemas graves de foliculite.</p>"
+        };
+
+        let servicoSelecionado = { categoria: "", nome: "" };
+
+        // Função para voltar para a tela inicial
+        function mostrarHome() {
+            document.querySelectorAll('.lista-servicos li').forEach(li => li.classList.remove('ativo'));
+            const areaConteudo = document.getElementById('areaConteudo');
+            areaConteudo.innerHTML = `
+                <div class="box-apresentacao" style="text-align: center;">
+                    <h2 class="fonte-cursiva" style="font-size: 3.5rem; color: var(--rosa-escuro); margin-bottom: 15px;">Realce sua beleza!</h2>
+                    <p class="servico-descricao" style="text-align: center; font-size: 1.2rem; color: var(--rosa-texto);">
+                        ✨ Cuide de você! Selecione um tratamento no menu lateral para descobrir os benefícios de cada procedimento e agendar o seu momento especial conosco.
+                    </p>
+                    <img src="Bia.png" alt="Bia Estética" style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover; margin-top: 30px; box-shadow: 0 5px 20px var(--sombra); border: 4px solid #fff;">
+                </div>
+            `;
+        }
+
+        // Função para mostrar serviços
+        function mostrarServico(categoria, nomeServico, elementoLi) {
+            servicoSelecionado.categoria = categoria;
+            servicoSelecionado.nome = nomeServico;
+
+            document.querySelectorAll('.lista-servicos li').forEach(li => li.classList.remove('ativo'));
+            elementoLi.classList.add('ativo');
+
+            const descricaoHTML = descricoesServicos[nomeServico] || "<p>Procedimento estético realizado com os melhores produtos e técnicas do mercado para garantir o seu bem-estar e beleza.</p>";
+
+            const areaConteudo = document.getElementById('areaConteudo');
+            areaConteudo.innerHTML = `
+                <div class="box-apresentacao" id="boxAnimacao">
+                    <div style="text-align: center;">
+                        <span class="cat-tag">${categoria}</span>
+                        <h2 class="servico-titulo">${nomeServico}</h2>
+                    </div>
+                    
+                    <div class="servico-descricao">
+                        ${descricaoHTML}
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button class="btn-principal" onclick="abrirModal()">📞 Agende seu horário</button>
+                    </div>
+                </div>
+            `;
+            
+            const box = document.getElementById('boxAnimacao');
+            box.style.animation = 'none';
+            box.offsetHeight; 
+            box.style.animation = null; 
+        }
+
+        // Função para abrir o Formulário de Avaliação (Feedback)
+        function mostrarFeedback() {
+            document.querySelectorAll('.lista-servicos li').forEach(li => li.classList.remove('ativo'));
+
+            const areaConteudo = document.getElementById('areaConteudo');
+            areaConteudo.innerHTML = `
+                <div class="box-apresentacao" id="boxAnimacao">
+                    <div style="text-align: center;">
+                        <span class="cat-tag">Avaliação</span>
+                        <h2 class="servico-titulo" style="font-size: 3rem;">Sua opinião importa!</h2>
+                        <p class="servico-descricao" style="text-align:center;">Avalie sua experiência conosco. Seu feedback nos ajuda a melhorar nossos protocolos e oferecer um cuidado cada vez mais especial.</p>
+                    </div>
+                    
+                    <form id="formFeedback" style="margin-top: 30px;" onsubmit="enviarFeedback(event)">
+                        <div class="form-group">
+                            <label>Seu Nome (opcional):</label>
+                            <input type="text" id="feedNome" placeholder="Ex: Maria Silva">
+                        </div>
+                        <div class="form-group">
+                            <label>Nota do Atendimento:</label>
+                            <select id="feedNota" required>
+                                <option value="" disabled selected>Escolha uma nota...</option>
+                                <option value="5">⭐⭐⭐⭐⭐ (5) Excelente</option>
+                                <option value="4">⭐⭐⭐⭐ (4) Muito Bom</option>
+                                <option value="3">⭐⭐⭐ (3) Bom</option>
+                                <option value="2">⭐⭐ (2) Regular</option>
+                                <option value="1">⭐ (1) Precisa Melhorar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Seu Comentário ou Depoimento:</label>
+                            <textarea id="feedMensagem" required placeholder="Como foi o seu procedimento? O que mais gostou?" style="min-height: 120px; resize: vertical;"></textarea>
+                        </div>
+                        <div style="text-align: center; margin-top: 25px;">
+                            <button type="submit" class="btn-principal">Enviar Avaliação</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            const box = document.getElementById('boxAnimacao');
+            box.style.animation = 'none';
+            box.offsetHeight; 
+            box.style.animation = null; 
+        }
+
+        // Função de envio do Feedback (Simulação)
+        function enviarFeedback(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.textContent = "Enviando...";
+            
+            setTimeout(() => {
+                alert("Muito obrigado! Sua avaliação foi enviada com sucesso e é muito valiosa para nós.");
+                mostrarHome(); // Volta para a tela inicial
+            }, 800);
+        }
+
+        // Lógica do Agendamento Normal
+        function abrirModal() {
+            document.getElementById('resumoModalForm').textContent = servicoSelecionado.nome;
+            document.getElementById('modalAgendamento').style.display = 'flex';
+        }
+
+        function fecharModal() {
+            document.getElementById('modalAgendamento').style.display = 'none';
+        }
+
+        document.getElementById('formFinal').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmit');
+            btn.textContent = "Aguarde..."; 
+            btn.disabled = true;
+
+            const dadosPost = {
+                nome: document.getElementById('inputNome').value,
+                whatsapp: document.getElementById('inputWhats').value,
+                dataHora: document.getElementById('inputData').value,
+                categoria: servicoSelecionado.categoria,
+                servico: servicoSelecionado.nome
+            };
+
+            // COLE AQUI A URL DO SEU APPS SCRIPT
+            const URL_API = "SUA_URL_AQUI";
+
+            fetch(URL_API, { method: 'POST', mode: 'no-cors', body: JSON.stringify(dadosPost) })
+            .then(() => {
+                alert("Agendamento solicitado com sucesso! A Bia entrará em contato via WhatsApp.");
+                fecharModal();
+                document.getElementById('formFinal').reset();
+            })
+            .catch(err => alert("Erro ao enviar. Tente novamente."))
+            .finally(() => { 
+                btn.textContent = "📞 Confirmar Solicitação"; 
+                btn.disabled = false; 
+            });
+        });
+    </script>
+</body>
+</html>

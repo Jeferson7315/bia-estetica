@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Bia Estética</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; margin: 0; }
+        
+        /* MENU LATERAL */
+        .sidebar { width: 250px; background: #DDA7A5; color: white; position: fixed; height: 100vh; padding: 20px 0; }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; font-style: italic; }
+        .nav-btn { display: block; width: 100%; padding: 15px 20px; background: none; border: none; color: white; text-align: left; cursor: pointer; font-size: 1.1rem; transition: 0.2s; }
+        .nav-btn:hover, .nav-btn.ativo { background: rgba(255,255,255,0.2); font-weight: bold; }
+        
+        /* ÁREA DE CONTEÚDO */
+        .content { margin-left: 250px; padding: 40px; }
+        .painel { display: none; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); animation: fadeIn 0.3s; }
+        .painel.ativo { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TABELA DE AGENDAMENTOS */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #F5E6E6; color: #DDA7A5; }
+        
+        .btn-acao { padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; color: white; text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
+        .btn-confirmar { background: #25D366; }
+        .btn-confirmar:hover { background: #20b858; }
+        .status-badge { background: #ffeeba; color: #856404; padding: 5px 10px; border-radius: 15px; font-size: 0.85rem; font-weight: bold;}
+
+        /* ESTILOS DA TELA DE CONFIGURAÇÕES */
+        .grid-config { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 25px; }
+        .config-box { background: #fafafa; padding: 25px; border-radius: 8px; border: 1px solid #eee; }
+        .config-box h3 { color: #DDA7A5; margin-bottom: 20px; border-bottom: 2px solid #F5E6E6; padding-bottom: 10px; }
+        .config-box label { display: block; margin: 10px 0 5px; font-weight: bold; color: #555; font-size: 0.9rem; }
+        .config-box input, .config-box select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 15px; font-size: 1rem; }
+        
+        .btn-salvar { background: #DDA7A5; width: 100%; margin-top: 25px; font-size: 1.1rem; padding: 15px; font-weight: bold; }
+        .btn-salvar:hover { background: #C58F8D; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Bia Estética Admin</h2>
+        <button class="nav-btn ativo" onclick="mudarAba('agendamentos', this)">🗓️ Solicitações</button>
+        <button class="nav-btn" onclick="mudarAba('configuracoes', this)">⚙️ Configurações</button>
+    </div>
+
+    <div class="content">
+        <div id="agendamentos" class="painel ativo">
+            <h2 style="color: #333;">Pedidos de Agendamento</h2>
+            <p style="color: #666;">Lista de clientes aguardando confirmação.</p>
+            <table id="tabelaDados">
+                <thead>
+                    <tr>
+                        <th>Data e Hora</th>
+                        <th>Cliente</th>
+                        <th>Serviço</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="5">Carregando dados do Google Sheets...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="configuracoes" class="painel">
+            <h2 style="color: #333;">Configurações do Sistema</h2>
+            <p style="color: #666;">Defina suas regras de atendimento e tempo estimado de cada procedimento. (Estes dados criarão a agenda automática no futuro).</p>
+            
+            <div class="grid-config">
+                <div class="config-box">
+                    <h3>⏰ Horário de Funcionamento</h3>
+                    
+                    <label>Início do Expediente:</label>
+                    <input type="time" id="horaInicio" value="09:00">
+                    
+                    <label>Fim do Expediente:</label>
+                    <input type="time" id="horaFim" value="18:00">
+                    
+                    <label>Dias de Atendimento:</label>
+                    <input type="text" id="diasAtendimento" value="Seg, Ter, Qua, Qui, Sex, Sáb" placeholder="Ex: Segunda a Sábado">
+                    
+                    <label>Intervalo de Almoço:</label>
+                    <input type="text" id="horarioAlmoco" value="12:00 às 13:00" placeholder="Ex: 12:00 às 13:00">
+                </div>
+                
+                <div class="config-box">
+                    <h3>⏳ Duração Média (Minutos)</h3>
+                    
+                    <label>Limpeza de Pele Facial:</label>
+                    <input type="number" value="90">
+                    
+                    <label>Camuflagem Estética (Média):</label>
+                    <input type="number" value="120">
+                    
+                    <label>Massagem / Drenagem Corporal:</label>
+                    <input type="number" value="60">
+
+                    <label>Design de Sobrancelhas:</label>
+                    <input type="number" value="45">
+                    
+                    <p style="color: #888; font-size: 0.85rem; margin-top: 15px; line-height: 1.4;">
+                        * Dica: Reserve sempre 15 minutos a mais do que o tempo real do procedimento para higienização da sala e troca de clientes.
+                    </p>
+                </div>
+            </div>
+
+            <button class="btn-acao btn-salvar" onclick="salvarConfiguracoes(this)">Salvar Configurações</button>
+        </div>
+    </div>
+
+    <script>
+        // --- LÓGICA DE NAVEGAÇÃO DAS ABAS ---
+        function mudarAba(idPainel, elementoClicado) {
+            document.querySelectorAll('.painel').forEach(p => p.classList.remove('ativo'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('ativo'));
+            
+            document.getElementById(idPainel).classList.add('ativo');
+            elementoClicado.classList.add('ativo');
+        }
+
+        // --- LÓGICA DE SALVAMENTO VISUAL (CONFIGURAÇÕES) ---
+        function salvarConfiguracoes(btn) {
+            const textoOriginal = btn.textContent;
+            btn.textContent = "Salvando...";
+            btn.style.backgroundColor = "#C58F8D";
+            
+            // Simula um tempo de carregamento de 1 segundo para feedback visual
+            setTimeout(() => {
+                alert("Configurações salvas com sucesso!");
+                btn.textContent = textoOriginal;
+                btn.style.backgroundColor = "#DDA7A5";
+            }, 1000);
+        }
+
+        // =========================================================
+        // COLE A SUA URL DO GOOGLE APPS SCRIPT AQUI ABAIXO:
+        // =========================================================
+        const URL_API = "https://script.google.com/macros/s/AKfycbwrIplHAXQTVck75kAvZaXnoHvH-Wb-vWrRi1I8JIpOwiNyCU-7EaBhu2JAovVgtct_/exec";
+
+        // --- LÓGICA DE CARREGAMENTO DA TABELA ---
+        async function carregarDados() {
+            try {
+                const resp = await fetch(URL_API);
+                const dados = await resp.json();
+                const tbody = document.querySelector('#tabelaDados tbody');
+                tbody.innerHTML = "";
+
+                if(!dados || dados.length === 0) {
+                    tbody.innerHTML = "<tr><td colspan='5'>Nenhum agendamento encontrado.</td></tr>";
+                    return;
+                }
+
+                dados.forEach(item => {
+                    if(!item.Cliente) return;
+
+                    const tr = document.createElement('tr');
+                    
+                    let dataFormatada = "Data não informada";
+                    if(item.Data_Hora) {
+                        dataFormatada = new Date(item.Data_Hora).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+                    }
+                    
+                    const nomeServico = item['Servico'] || "Não especificado";
+                    
+                    tr.innerHTML = `
+                        <td><strong>${dataFormatada}</strong></td>
+                        <td>${item.Cliente}<br><small>${item.WhatsApp}</small></td>
+                        <td>${item.Categoria} - <br><strong>${nomeServico}</strong></td>
+                        <td><span class="status-badge">${item.Status || "Pendente"}</span></td>
+                        <td>
+                            <a href="https://wa.me/55${String(item.WhatsApp).replace(/\D/g,'')}?text=Olá ${item.Cliente}! O seu agendamento para ${nomeServico} no dia ${dataFormatada} está confirmado. Te aguardamos!" 
+                               target="_blank" class="btn-acao btn-confirmar">✅ Confirmar WhatsApp</a>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch(e) {
+                console.error("Erro ao carregar", e);
+                document.querySelector('#tabelaDados tbody').innerHTML = "<tr><td colspan='5' style='color:red;'>Erro ao carregar os dados. Verifique se publicou uma Nova Implantação no Apps Script.</td></tr>";
+            }
+        }
+
+        carregarDados();
+    </script>
+</body>
+</html>
