@@ -1,192 +1,882 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
-    <title>Admin - Bia Estética</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - AMADA</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; margin: 0; }
+        :root { --amada-red: #E60012; }
+        body { background-color: #f4f6f9; font-family: 'Segoe UI', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+        .brand-header { background: #e9ecef; border-bottom: 2px solid #ccc; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .brand-title { color: #222; font-weight: 800; margin: 0; text-transform: uppercase; }
         
-        /* MENU LATERAL */
-        .sidebar { width: 250px; background: #DDA7A5; color: white; position: fixed; height: 100vh; padding: 20px 0; }
-        .sidebar h2 { text-align: center; margin-bottom: 30px; font-style: italic; }
-        .nav-btn { display: block; width: 100%; padding: 15px 20px; background: none; border: none; color: white; text-align: left; cursor: pointer; font-size: 1.1rem; transition: 0.2s; }
-        .nav-btn:hover, .nav-btn.ativo { background: rgba(255,255,255,0.2); font-weight: bold; }
-        
-        /* ÁREA DE CONTEÚDO */
-        .content { margin-left: 250px; padding: 40px; }
-        .painel { display: none; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); animation: fadeIn 0.3s; }
-        .painel.ativo { display: block; }
-        
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        /* --- SAUDAÇÃO USUÁRIO --- */
+        .user-greeting {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: #333;
+            border: 1px solid #ccc;
+            font-size: 0.76rem; 
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 15px;
+        }
+        [data-bs-theme="dark"] .user-greeting {
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border-color: #555;
+        }
 
-        /* TABELA DE AGENDAMENTOS */
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
-        th { background: #F5E6E6; color: #DDA7A5; }
-        
-        .btn-acao { padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; color: white; text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
-        .btn-confirmar { background: #25D366; }
-        .btn-confirmar:hover { background: #20b858; }
-        .status-badge { background: #ffeeba; color: #856404; padding: 5px 10px; border-radius: 15px; font-size: 0.85rem; font-weight: bold;}
+        /* --- MENU DROPDOWN --- */
+        .header-actions { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+        .menu-btn {
+            background: #333;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .menu-btn:hover { background: var(--amada-red); }
+        [data-bs-theme="dark"] .menu-btn { background: #fff; color: #000; }
+        [data-bs-theme="dark"] .menu-btn:hover { background: #ccc; }
 
-        /* ESTILOS DA TELA DE CONFIGURAÇÕES */
-        .grid-config { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 25px; }
-        .config-box { background: #fafafa; padding: 25px; border-radius: 8px; border: 1px solid #eee; }
-        .config-box h3 { color: #DDA7A5; margin-bottom: 20px; border-bottom: 2px solid #F5E6E6; padding-bottom: 10px; }
-        .config-box label { display: block; margin: 10px 0 5px; font-weight: bold; color: #555; font-size: 0.9rem; }
-        .config-box input, .config-box select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 15px; font-size: 1rem; }
+        .dropdown-menu { border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); padding: 10px; border: none; }
+        .dropdown-item { border-radius: 8px; font-weight: 600; padding: 8px 15px; transition: 0.2s; margin-bottom: 5px; }
+        .dropdown-item:hover { background-color: rgba(230, 0, 18, 0.1); color: var(--amada-red); }
+        .dropdown-item.text-danger:hover { background-color: #ffe6e6; }
         
-        .btn-salvar { background: #DDA7A5; width: 100%; margin-top: 25px; font-size: 1.1rem; padding: 15px; font-weight: bold; }
-        .btn-salvar:hover { background: #C58F8D; transform: translateY(-2px); }
+        [data-bs-theme="dark"] .dropdown-menu { background-color: #2c2c2c; }
+        [data-bs-theme="dark"] .dropdown-item { color: #fff; }
+        [data-bs-theme="dark"] .dropdown-item:hover { background-color: #444; color: #fff; }
+        [data-bs-theme="dark"] .theme-sub-menu { background-color: #222 !important; border-color: #444 !important; }
+
+        .btn-nav { text-decoration: none; color: #333; font-weight: 700; border: 1px solid #999; padding: 6px 12px; border-radius: 8px; font-size: 0.9rem; }
+        .btn-nav:hover { background: #333; color: white; }
+        .card { border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-radius: 12px; overflow: hidden; }
+        .nav-tabs .nav-link.active { background-color: var(--amada-red); color: white; border-color: var(--amada-red); }
+        .nav-tabs .nav-link { color: #555; font-weight: 600; }
+        .table-hover tbody tr:hover { background-color: rgba(230, 0, 18, 0.05); }
+        
+        /* --- MODO ESCURO GERAL (ADMIN) --- */
+        [data-bs-theme="dark"] body { background-color: #121212; color: #fff; }
+        [data-bs-theme="dark"] .brand-header { background: #1a1a1a; border-bottom: 2px solid #333; }
+        [data-bs-theme="dark"] .brand-title { color: #fff; }
+        [data-bs-theme="dark"] .card { background-color: #1e1e1e; border: 1px solid #333; }
+        [data-bs-theme="dark"] .nav-tabs { border-bottom: 1px solid #444; }
+        [data-bs-theme="dark"] .nav-tabs .nav-link { color: #aaa; }
+        [data-bs-theme="dark"] .nav-tabs .nav-link.active { background-color: var(--amada-red); color: #fff; border-color: var(--amada-red); }
+        [data-bs-theme="dark"] .bg-light { background-color: #2c2c2c !important; }
+        [data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select { background-color: #333; color: #fff; border-color: #555; }
+        [data-bs-theme="dark"] .table-light { background-color: #333; color: #fff; border-color: #555; }
+        [data-bs-theme="dark"] .table { color: #fff; border-color: #444; }
+        [data-bs-theme="dark"] .table-hover tbody tr:hover { background-color: rgba(255,255,255,0.05); }
+        [data-bs-theme="dark"] .modal-content { background-color: #1e1e1e; color: #fff; border: 1px solid #444; }
+        [data-bs-theme="dark"] .modal-header { border-bottom: 1px solid #444; }
+        [data-bs-theme="dark"] .modal-footer { border-top: 1px solid #444; }
+        [data-bs-theme="dark"] .btn-close { filter: invert(1); }
+
+        /* Ajustes Choices no modal */
+        .choices__inner { padding: 5px; min-height: 38px; border-radius: 6px; }
+        .choices__list--dropdown { z-index: 1060 !important; } 
+        
+        .choices__list--dropdown .choices__item--selectable.is-highlighted { 
+            background-color: #e9ecef !important; 
+            color: #000 !important; 
+        }
+
+        [data-bs-theme="dark"] .choices__list--dropdown .choices__item--selectable.is-highlighted { 
+            background-color: var(--amada-red) !important; 
+            color: #fff !important; 
+        }
+
+        [data-bs-theme="dark"] .choices__inner, 
+        [data-bs-theme="dark"] .choices__list--dropdown {
+            background-color: #333; color: #fff; border-color: #555;
+        }
+        
+        .choices__list--dropdown .choices__input {
+            color: #333 !important;
+            background-color: #fff !important;
+            border: 1px solid #ced4da !important;
+            border-radius: 6px; padding: 8px !important; margin-bottom: 5px;
+        }
+        [data-bs-theme="dark"] .choices__list--dropdown .choices__input {
+            color: #fff !important; background-color: #222 !important; border-color: #444 !important;
+        }
+        
+        /* Botão Flutuante de Ajuda */
+        .help-btn-fixed {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            background-color: var(--amada-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 10000;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .help-btn-fixed:hover {
+            transform: scale(1.1);
+            background-color: #333;
+            color: white;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
     </style>
 </head>
 <body>
 
-    <div class="sidebar">
-        <h2>Bia Estética Admin</h2>
-        <button class="nav-btn ativo" onclick="mudarAba('agendamentos', this)">🗓️ Solicitações</button>
-        <button class="nav-btn" onclick="mudarAba('configuracoes', this)">⚙️ Configurações</button>
+<script>
+    // GUARDIÃO E VERIFICAÇÃO DE SESSÃO EM TEMPO REAL
+    const userLocal = localStorage.getItem('usuario_amada');
+    let user = {};
+    if (!userLocal) {
+        window.location.href = 'login.html';
+    } else {
+        user = JSON.parse(userLocal);
+        
+        // Verifica se é Admin
+        if (user.tipo !== 'admin') {
+            alert("Acesso negado! Apenas administradores.");
+            window.location.href = 'index.html';
+        }
+        
+        fetch(`/api/verificar-sessao/${user.id}`)
+            .then(res => res.json())
+            .then(data => {
+                if(data.ativo === false) {
+                    alert("Sua sessão foi encerrada pelo Administrador.");
+                    localStorage.removeItem('usuario_amada');
+                    window.location.href = 'login.html';
+                }
+            })
+            .catch(err => console.error("Erro ao verificar sessão"));
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-bs-theme', savedTheme);
+</script>
+
+<div class="brand-header">
+    <div class="d-flex align-items-center flex-wrap">
+        <h1 class="brand-title">⚙️ Configurações</h1>
     </div>
+    
+    <div class="header-actions">
+        <div class="user-greeting" id="nomeUsuarioTopo">👤 Olá, ...</div>
 
-    <div class="content">
-        <div id="agendamentos" class="painel ativo">
-            <h2 style="color: #333;">Pedidos de Agendamento</h2>
-            <p style="color: #666;">Lista de clientes aguardando confirmação.</p>
-            <table id="tabelaDados">
-                <thead>
-                    <tr>
-                        <th>Data e Hora</th>
-                        <th>Cliente</th>
-                        <th>Serviço</th>
-                        <th>Status</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td colspan="5">Carregando dados do Google Sheets...</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div id="configuracoes" class="painel">
-            <h2 style="color: #333;">Configurações do Sistema</h2>
-            <p style="color: #666;">Defina suas regras de atendimento e tempo estimado de cada procedimento. (Estes dados criarão a agenda automática no futuro).</p>
-            
-            <div class="grid-config">
-                <div class="config-box">
-                    <h3>⏰ Horário de Funcionamento</h3>
-                    
-                    <label>Início do Expediente:</label>
-                    <input type="time" id="horaInicio" value="09:00">
-                    
-                    <label>Fim do Expediente:</label>
-                    <input type="time" id="horaFim" value="18:00">
-                    
-                    <label>Dias de Atendimento:</label>
-                    <input type="text" id="diasAtendimento" value="Seg, Ter, Qua, Qui, Sex, Sáb" placeholder="Ex: Segunda a Sábado">
-                    
-                    <label>Intervalo de Almoço:</label>
-                    <input type="text" id="horarioAlmoco" value="12:00 às 13:00" placeholder="Ex: 12:00 às 13:00">
-                </div>
+        <div class="dropdown">
+            <button class="menu-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                ☰
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <a class="dropdown-item" href="index.html">🏠 Voltar para o Início</a>
+                </li>
                 
-                <div class="config-box">
-                    <h3>⏳ Duração Média (Minutos)</h3>
-                    
-                    <label>Limpeza de Pele Facial:</label>
-                    <input type="number" value="90">
-                    
-                    <label>Camuflagem Estética (Média):</label>
-                    <input type="number" value="120">
-                    
-                    <label>Massagem / Drenagem Corporal:</label>
-                    <input type="number" value="60">
+                <li id="menuDashboardAdmin" style="display:none;">
+                    <a class="dropdown-item" href="dashboard.html">📊 Dashboard</a>
+                </li>
+                
+                <li><hr class="dropdown-divider"></li>
+                
+                <li>
+                    <a class="dropdown-item d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#collapseTema" role="button" aria-expanded="false" aria-controls="collapseTema">
+                        🎨 Tema <span style="font-size: 0.7rem;">▼</span>
+                    </a>
+                    <div class="collapse" id="collapseTema">
+                        <ul class="list-unstyled mb-0 ms-2 me-2 mt-1 p-1 border rounded bg-light theme-sub-menu">
+                            <li><a class="dropdown-item rounded py-1" href="#" onclick="setTheme('light'); event.preventDefault();">☀️ Claro</a></li>
+                            <li><a class="dropdown-item rounded py-1" href="#" onclick="setTheme('dark'); event.preventDefault();">🌙 Escuro</a></li>
+                        </ul>
+                    </div>
+                </li>
 
-                    <label>Design de Sobrancelhas:</label>
-                    <input type="number" value="45">
-                    
-                    <p style="color: #888; font-size: 0.85rem; margin-top: 15px; line-height: 1.4;">
-                        * Dica: Reserve sempre 15 minutos a mais do que o tempo real do procedimento para higienização da sala e troca de clientes.
-                    </p>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item text-danger fw-bold" href="#" onclick="logout()">🚪 Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-4 pb-5">
+    <div class="card p-4" style="min-height: 80vh;">
+        <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" onclick="carregarUsuarios()">👥 Gestão de Usuários</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="props-tab" data-bs-toggle="tab" data-bs-target="#props" type="button" onclick="carregarPropostas()">📝 Gerenciar Propostas</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="modelos-tab" data-bs-toggle="tab" data-bs-target="#modelos" type="button" onclick="carregarListaModelos()">📚 Modelos & Catálogos</button>
+            </li>
+            <!-- NOVA ABA: CUSTOS E HOSPEDAGEM -->
+            <li class="nav-item">
+                <button class="nav-link" id="custos-tab" data-bs-toggle="tab" data-bs-target="#custos" type="button">💳 Hospedagem & Custos</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="adminTabsContent">
+            
+            <!-- ABA USUÁRIOS -->
+            <div class="tab-pane fade show active" id="users">
+                <div class="card bg-light p-3 mb-4 border border-secondary border-opacity-25">
+                    <h5 class="mb-3 text-primary" id="tituloFormUser">Novo Usuário</h5>
+                    <form id="formUsuario" class="row g-3">
+                        <input type="hidden" id="userIdEdit"> 
+                        <div class="col-md-3">
+                            <label class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="nomeUser" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" class="form-control" id="emailUser" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label" id="labelSenha">Senha</label>
+                            <input type="password" class="form-control" id="senhaUser" placeholder="Requerida para novo" required>
+                            <small class="text-muted" id="dicaSenha" style="display:none; font-size: 0.75rem;">Deixe em branco p/ não alterar</small>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Tipo</label>
+                            <select class="form-select" id="tipoUser">
+                                <option value="user">Usuário Comum</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-2">
+                            <label class="form-label">Status do Acesso</label>
+                            <div class="form-check form-switch mt-1">
+                                <input class="form-check-input" type="checkbox" id="userAtivo" checked style="transform: scale(1.3); margin-left: -1.5em; cursor:pointer;">
+                                <label class="form-check-label fw-bold ms-2 text-success" id="labelUserAtivo" style="cursor:pointer;">Ativo</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex gap-4 mt-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permDash" checked>
+                                <label class="form-check-label fw-bold">Ver Dashboard</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permExcel" checked>
+                                <label class="form-check-label fw-bold">Exportar Excel</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permCreate" checked>
+                                <label class="form-check-label fw-bold">Criar Propostas</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-3 d-flex gap-2">
+                            <button type="submit" class="btn btn-success fw-bold" id="btnSalvarUser">Salvar Usuário</button>
+                            <button type="button" class="btn btn-secondary" id="btnCancelarEditUser" style="display:none;" onclick="cancelarEdicaoUser()">Cancelar Edição</button>
+                        </div>
+                    </form>
+                </div>
+
+                <h5>Lista de Acessos</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover table-bordered text-center align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Tipo</th>
+                                <th>Status</th>
+                                <th>Dashboard</th>
+                                <th>Excel</th>
+                                <th>Criar</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaUsuarios">
+                            </tbody>
+                    </table>
                 </div>
             </div>
 
-            <button class="btn-acao btn-salvar" onclick="salvarConfiguracoes(this)">Salvar Configurações</button>
+            <!-- ABA PROPOSTAS -->
+            <div class="tab-pane fade" id="props">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>Todas as Propostas (Últimas 500)</h5>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="carregarPropostas()">🔄 Atualizar Lista</button>
+                </div>
+                <div class="table-responsive" style="max-height: 60vh; overflow-y: auto;">
+                    <table class="table table-hover table-bordered text-center align-middle" style="font-size: 0.9rem;">
+                        <thead class="table-dark sticky-top">
+                            <tr>
+                                <th>Nº</th>
+                                <th>Data</th>
+                                <th>Cliente</th>
+                                <th>Modelo</th>
+                                <th>Representante</th>
+                                <th>Status</th>
+                                <th>Hot</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaPropostas">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ABA MODELOS E DROPBOX -->
+            <div class="tab-pane fade" id="modelos">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5>Catálogos das Máquinas (Dropbox)</h5>
+                        <p class="text-muted small mb-0">Cole o link de compartilhamento do Dropbox para que o PDF seja entregue ao vendedor no momento da proposta.</p>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="carregarListaModelos()">🔄 Atualizar</button>
+                </div>
+                
+                <div class="table-responsive" style="max-height: 60vh; overflow-y: auto;">
+                    <table class="table table-hover table-bordered align-middle" style="font-size: 0.9rem;">
+                        <thead class="table-dark sticky-top text-center">
+                            <tr>
+                                <th style="width: 10%;">ID</th>
+                                <th style="width: 40%;">Nome da Máquina / Modelo</th>
+                                <th style="width: 35%;">Link do Dropbox</th>
+                                <th style="width: 15%;">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaModelosLinks">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- NOVA ABA: CUSTOS E HOSPEDAGEM -->
+            <div class="tab-pane fade" id="custos">
+                <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h5 class="text-primary border-bottom pb-2 mb-2">💳 Resumo de Custos - Infraestrutura Nuvem (Render)</h5>
+                        <p class="text-muted small mb-0">Esta é a configuração mínima para o sistema rodar perfeitamente. O faturamento e escalonamento (aumentar a memória, se necessário) são feitos direto na provedora.</p>
+                    </div>
+                    <!-- NOVO BOTÃO DE ACESSO AO RENDER -->
+                    <a href="https://dashboard.render.com/billing" target="_blank" class="btn btn-outline-primary fw-bold shadow-sm d-flex align-items-center gap-2">
+                        <span style="font-size: 1.2rem;">↗️</span> Acessar Faturas no Render
+                    </a>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-primary border-opacity-25 shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="card-title fw-bold mb-0">🌐 Web Service (Node.js)</h6>
+                                    <span class="badge bg-primary">Plano Base: Starter</span>
+                                </div>
+                                <p class="small text-muted mb-3">Servidor responsável por rodar o código do sistema, processar as requisições e exibir as telas para os usuários (24h por dia, sem hibernação).</p>
+                                <h3 class="mb-0 text-success">$ 7.00 <span class="fs-6 text-muted fw-normal">/ mês *</span></h3>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card h-100 border-primary border-opacity-25 shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="card-title fw-bold mb-0">🗄️ Banco de Dados (PostgreSQL)</h6>
+                                    <span class="badge bg-primary">Plano Base: Starter</span>
+                                </div>
+                                <p class="small text-muted mb-3">Instância de banco de dados para armazenamento seguro e definitivo de todas as propostas, clientes, relatórios e controle de usuários.</p>
+                                <h3 class="mb-0 text-success">$ 7.00 <span class="fs-6 text-muted fw-normal">/ mês *</span></h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-secondary mt-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center shadow-sm" role="alert">
+                    <div class="mb-3 mb-md-0">
+                        <strong class="d-block mb-1 text-dark">Custo Mensal Base Estimado:</strong>
+                        <span class="small text-muted">* Os valores apresentados acima são uma estimativa do plano inicial contratado. <br>Se o uso de banda, disco ou memória RAM for escalado pelo administrador no painel do Render, o valor real será cobrado no cartão de crédito cadastrado na plataforma provedora.</span>
+                    </div>
+                    <div class="text-md-end text-center p-3 bg-white rounded border border-secondary border-opacity-25">
+                        <span class="text-uppercase text-muted fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 1px;">TOTAL BASE (USD)</span>
+                        <h2 class="mb-0 fw-bold text-dark">$ 14.00 <span class="fs-6 fw-normal text-muted">/ mês</span></h2>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
+</div>
 
-    <script>
-        // --- LÓGICA DE NAVEGAÇÃO DAS ABAS ---
-        function mudarAba(idPainel, elementoClicado) {
-            document.querySelectorAll('.painel').forEach(p => p.classList.remove('ativo'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('ativo'));
-            
-            document.getElementById(idPainel).classList.add('ativo');
-            elementoClicado.classList.add('ativo');
+<!-- MODAL DE EDIÇÃO DE PROPOSTA -->
+<div class="modal fade" id="modalEdicao" tabindex="-1">
+    <div class="modal-dialog modal-lg"> <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Editar Proposta Completa</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editPropId">
+                
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold">Cliente</label>
+                        <select id="editCliente" class="form-control"></select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Máquina / Modelo</label>
+                        <select id="editModelo" class="form-control"></select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Representante</label>
+                        <select id="editRep" class="form-control"></select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Status</label>
+                        <select id="editStatus" class="form-select">
+                            <option value="Projeto">Projeto</option>
+                            <option value="Negociação">Negociação</option>
+                            <option value="Vendido">Vendido</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Segmento (Rank)</label>
+                        <select id="editRank" class="form-select">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="AB">AB</option>
+                            <option value="C">C</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Hot Case?</label>
+                        <select id="editHot" class="form-select">
+                            <option value="0">Não</option>
+                            <option value="1">🔥 Sim</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Previsão Compra</label>
+                        <input type="date" id="editPrevisao" class="form-control">
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-success fw-bold" onclick="salvarEdicaoProposta()">Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Botão Flutuante de Ajuda -->
+<a href="ajuda.html" class="help-btn-fixed" title="Central de Ajuda">?</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const API_URL = '/api';
+
+    if(user && user.nome) {
+        document.getElementById('nomeUsuarioTopo').innerText = `👤 Olá, ${user.nome}`;
+        if (user.permissoes && user.permissoes.ver_dashboard) {
+            document.getElementById('menuDashboardAdmin').style.display = 'block';
         }
+    }
 
-        // --- LÓGICA DE SALVAMENTO VISUAL (CONFIGURAÇÕES) ---
-        function salvarConfiguracoes(btn) {
-            const textoOriginal = btn.textContent;
-            btn.textContent = "Salvando...";
-            btn.style.backgroundColor = "#C58F8D";
-            
-            // Simula um tempo de carregamento de 1 segundo para feedback visual
-            setTimeout(() => {
-                alert("Configurações salvas com sucesso!");
-                btn.textContent = textoOriginal;
-                btn.style.backgroundColor = "#DDA7A5";
-            }, 1000);
-        }
+    let listaClientesGlobal = [], listaModelosGlobal = [], listaRepsGlobal = [];
+    let choiceEditCliente, choiceEditModelo, choiceEditRep;
+    let usuariosAtuais = []; 
 
-        // =========================================================
-        // COLE A SUA URL DO GOOGLE APPS SCRIPT AQUI ABAIXO:
-        // =========================================================
-        const URL_API = "https://script.google.com/macros/s/AKfycbwrIplHAXQTVck75kAvZaXnoHvH-Wb-vWrRi1I8JIpOwiNyCU-7EaBhu2JAovVgtct_/exec";
+    document.getElementById('userAtivo').addEventListener('change', function() {
+        const lbl = document.getElementById('labelUserAtivo');
+        lbl.innerText = this.checked ? 'Ativo' : 'Desativado';
+        lbl.className = this.checked ? 'form-check-label fw-bold ms-2 text-success' : 'form-check-label fw-bold ms-2 text-danger';
+    });
 
-        // --- LÓGICA DE CARREGAMENTO DA TABELA ---
-        async function carregarDados() {
-            try {
-                const resp = await fetch(URL_API);
-                const dados = await resp.json();
-                const tbody = document.querySelector('#tabelaDados tbody');
-                tbody.innerHTML = "";
+    function setTheme(newTheme) {
+        document.documentElement.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    }
 
-                if(!dados || dados.length === 0) {
-                    tbody.innerHTML = "<tr><td colspan='5'>Nenhum agendamento encontrado.</td></tr>";
-                    return;
-                }
+    function logout() {
+        localStorage.removeItem('usuario_amada');
+        window.location.href = 'login.html';
+    }
 
-                dados.forEach(item => {
-                    if(!item.Cliente) return;
+    async function initAdmin() {
+        carregarUsuarios();
+        await carregarOpcoesGerais(); 
+        iniciarChoicesEdicao();
+    }
 
-                    const tr = document.createElement('tr');
-                    
-                    let dataFormatada = "Data não informada";
-                    if(item.Data_Hora) {
-                        dataFormatada = new Date(item.Data_Hora).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-                    }
-                    
-                    const nomeServico = item['Servico'] || "Não especificado";
-                    
-                    tr.innerHTML = `
-                        <td><strong>${dataFormatada}</strong></td>
-                        <td>${item.Cliente}<br><small>${item.WhatsApp}</small></td>
-                        <td>${item.Categoria} - <br><strong>${nomeServico}</strong></td>
-                        <td><span class="status-badge">${item.Status || "Pendente"}</span></td>
+    // ==========================================
+    // LÓGICA DE USUÁRIOS
+    // ==========================================
+    
+    async function carregarUsuarios() {
+        const tbody = document.getElementById('tabelaUsuarios');
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center">Carregando usuários...</td></tr>';
+        
+        try {
+            const res = await fetch(`${API_URL}/usuarios`);
+            usuariosAtuais = await res.json();
+            tbody.innerHTML = '';
+
+            usuariosAtuais.forEach(u => {
+                const perms = u.permissoes || {};
+                const badgeDash = perms.ver_dashboard ? '<span class="badge bg-success">Sim</span>' : '<span class="badge bg-danger">Não</span>';
+                const badgeExcel = perms.exportar_excel ? '<span class="badge bg-success">Sim</span>' : '<span class="badge bg-danger">Não</span>';
+                const badgeCreate = perms.criar_proposta ? '<span class="badge bg-success">Sim</span>' : '<span class="badge bg-danger">Não</span>';
+                const tipoBadge = u.tipo === 'admin' ? '<span class="badge bg-primary">Admin</span>' : '<span class="badge bg-secondary">User</span>';
+                const statusBadge = u.ativo === false ? '<span class="badge bg-danger">Inativo</span>' : '<span class="badge bg-success">Ativo</span>';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${u.id}</td>
+                        <td class="fw-bold">${u.nome}</td>
+                        <td>${u.email}</td>
+                        <td>${tipoBadge}</td>
+                        <td>${statusBadge}</td>
+                        <td>${badgeDash}</td>
+                        <td>${badgeExcel}</td>
+                        <td>${badgeCreate}</td>
                         <td>
-                            <a href="https://wa.me/55${String(item.WhatsApp).replace(/\D/g,'')}?text=Olá ${item.Cliente}! O seu agendamento para ${nomeServico} no dia ${dataFormatada} está confirmado. Te aguardamos!" 
-                               target="_blank" class="btn-acao btn-confirmar">✅ Confirmar WhatsApp</a>
+                            <button class="btn btn-sm btn-outline-primary py-0" onclick="prepararEdicaoUser(${u.id})">✏️ Editar</button>
                         </td>
-                    `;
-                    tbody.appendChild(tr);
+                    </tr>
+                `;
+            });
+        } catch(err) { tbody.innerHTML = '<tr><td colspan="9" class="text-danger text-center">Erro ao carregar usuários.</td></tr>'; }
+    }
+
+    function prepararEdicaoUser(id) {
+        const user = usuariosAtuais.find(u => u.id === id);
+        if(!user) return;
+
+        document.getElementById('tituloFormUser').innerText = `Editando Usuário: ${user.nome}`;
+        document.getElementById('userIdEdit').value = user.id;
+        document.getElementById('nomeUser').value = user.nome;
+        document.getElementById('emailUser').value = user.email;
+        document.getElementById('tipoUser').value = user.tipo;
+        
+        const p = user.permissoes || {};
+        document.getElementById('permDash').checked = !!p.ver_dashboard;
+        document.getElementById('permExcel').checked = !!p.exportar_excel;
+        document.getElementById('permCreate').checked = !!p.criar_proposta;
+
+        const boxAtivo = document.getElementById('userAtivo');
+        boxAtivo.checked = user.ativo !== false; 
+        boxAtivo.dispatchEvent(new Event('change')); 
+
+        document.getElementById('senhaUser').required = false; 
+        document.getElementById('labelSenha').innerText = "Nova Senha (Opcional)";
+        document.getElementById('dicaSenha').style.display = "block";
+        document.getElementById('btnCancelarEditUser').style.display = "block";
+        document.getElementById('btnSalvarUser').innerText = "Atualizar Usuário";
+        document.getElementById('btnSalvarUser').classList.replace('btn-success', 'btn-primary');
+        
+        window.scrollTo(0, 0); 
+    }
+
+    function cancelarEdicaoUser() {
+        document.getElementById('formUsuario').reset();
+        document.getElementById('userIdEdit').value = "";
+        document.getElementById('tituloFormUser').innerText = "Novo Usuário";
+        document.getElementById('senhaUser').required = true;
+        document.getElementById('labelSenha').innerText = "Senha";
+        document.getElementById('dicaSenha').style.display = "none";
+        document.getElementById('btnCancelarEditUser').style.display = "none";
+        document.getElementById('btnSalvarUser').innerText = "Salvar Usuário";
+        document.getElementById('btnSalvarUser').classList.replace('btn-primary', 'btn-success');
+
+        document.getElementById('userAtivo').checked = true;
+        document.getElementById('userAtivo').dispatchEvent(new Event('change'));
+    }
+
+    document.getElementById('formUsuario').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const idEdit = document.getElementById('userIdEdit').value;
+        const url = idEdit ? `${API_URL}/usuarios/${idEdit}` : `${API_URL}/usuarios`;
+        const method = idEdit ? 'PUT' : 'POST';
+
+        const payload = {
+            nome: document.getElementById('nomeUser').value,
+            email: document.getElementById('emailUser').value,
+            senha: document.getElementById('senhaUser').value,
+            tipo: document.getElementById('tipoUser').value,
+            ativo: document.getElementById('userAtivo').checked,
+            permissoes: {
+                ver_dashboard: document.getElementById('permDash').checked,
+                exportar_excel: document.getElementById('permExcel').checked,
+                criar_proposta: document.getElementById('permCreate').checked
+            }
+        };
+
+        try {
+            const res = await fetch(url, {
+                method: method, 
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            
+            if(res.ok) {
+                alert(data.msg || 'Sucesso!');
+                cancelarEdicaoUser();
+                carregarUsuarios();
+            } else {
+                alert(data.msg || 'Erro ao salvar.');
+            }
+        } catch(err) { alert('Erro de conexão ao salvar usuário'); }
+    });
+
+    // ==========================================
+    // LÓGICA DE PROPOSTAS E EXCLUSÃO
+    // ==========================================
+    
+    async function carregarOpcoesGerais() {
+        try {
+            const res = await fetch(`${API_URL}/opcoes`);
+            const dados = await res.json();
+            
+            listaClientesGlobal = []; listaModelosGlobal = []; listaRepsGlobal = [];
+
+            dados.forEach(item => {
+                // Guarda o obj original na lista global para acessar o link depois se precisar
+                item.value = item.id.toString();
+                item.label = item.nome;
+
+                if (item.tipo === 'cliente') listaClientesGlobal.push(item);
+                else if (item.tipo === 'modelo') listaModelosGlobal.push(item);
+                else if (item.tipo === 'representante') listaRepsGlobal.push(item);
+            });
+        } catch (error) { console.error("Erro opções gerais:", error); }
+    }
+
+    function iniciarChoicesEdicao() {
+        const config = { searchEnabled: true, itemSelectText: '', placeholder: true };
+        choiceEditCliente = new Choices('#editCliente', config);
+        choiceEditModelo = new Choices('#editModelo', config);
+        choiceEditRep = new Choices('#editRep', config);
+
+        choiceEditCliente.setChoices(listaClientesGlobal, 'value', 'label', true);
+        choiceEditModelo.setChoices(listaModelosGlobal, 'value', 'label', true);
+        choiceEditRep.setChoices(listaRepsGlobal, 'value', 'label', true);
+    }
+
+    let propostasAtuais = [];
+    async function carregarPropostas() {
+        const tbody = document.getElementById('tabelaPropostas');
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center">Carregando propostas...</td></tr>';
+        
+        try {
+            const res = await fetch(`${API_URL}/propostas-admin`);
+            propostasAtuais = await res.json();
+            tbody.innerHTML = '';
+
+            propostasAtuais.forEach(p => {
+                const dataFmt = new Date(p.data_emissao).toLocaleDateString('pt-BR');
+                const hotIcon = p.hot_case ? '🔥' : '';
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="fw-bold text-muted">${p.numero_proposta}</td>
+                    <td>${dataFmt}</td>
+                    <td>${p.cliente_nome || '-'}</td>
+                    <td>${p.modelo_nome || '-'}</td>
+                    <td>${p.representante_nome || '-'}</td>
+                    <td><span class="badge bg-${getCorStatus(p.status)}">${p.status}</span></td>
+                    <td>${hotIcon}</td>
+                    <td>
+                        <div class="d-flex gap-1 justify-content-center">
+                            <button class="btn btn-sm btn-primary w-50" onclick="abrirEdicaoProposta(${p.id})" title="Editar">✏️</button>
+                            <button class="btn btn-sm btn-danger w-50" onclick="excluirProposta(${p.id})" title="Excluir">🗑️</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        } catch(err) { tbody.innerHTML = '<tr><td colspan="8" class="text-danger text-center">Erro ao carregar propostas</td></tr>'; }
+    }
+
+    function getCorStatus(s) {
+        if(s === 'Vendido') return 'success';
+        if(s === 'Negociação') return 'warning';
+        return 'secondary'; 
+    }
+
+    const modalProp = new bootstrap.Modal(document.getElementById('modalEdicao'));
+
+    window.abrirEdicaoProposta = function(id) {
+        const p = propostasAtuais.find(x => x.id === id);
+        if(!p) return;
+
+        document.getElementById('editPropId').value = p.id;
+        document.getElementById('editStatus').value = p.status;
+        document.getElementById('editRank').value = p.rank_classificacao || 'C';
+        document.getElementById('editHot').value = p.hot_case ? '1' : '0';
+        
+        if (p.previsao_compra) {
+            const dateObj = new Date(p.previsao_compra);
+            const dataString = dateObj.toISOString().split('T')[0]; 
+            document.getElementById('editPrevisao').value = dataString;
+        } else {
+            document.getElementById('editPrevisao').value = "";
+        }
+
+        if(p.cliente_id) choiceEditCliente.setChoiceByValue(p.cliente_id.toString());
+        if(p.modelo_id) choiceEditModelo.setChoiceByValue(p.modelo_id.toString());
+        if(p.representante_id) choiceEditRep.setChoiceByValue(p.representante_id.toString());
+
+        modalProp.show();
+    }
+
+    window.salvarEdicaoProposta = async function() {
+        const id = document.getElementById('editPropId').value;
+        
+        const cliente_id = choiceEditCliente.getValue(true);
+        const modelo_id = choiceEditModelo.getValue(true);
+        const rep_id = choiceEditRep.getValue(true);
+
+        const payload = {
+            cliente_id: cliente_id ? parseInt(cliente_id) : null,
+            modelo_id: modelo_id ? parseInt(modelo_id) : null,
+            representante_id: rep_id ? parseInt(rep_id) : null,
+            status: document.getElementById('editStatus').value,
+            rank: document.getElementById('editRank').value,
+            previsao: document.getElementById('editPrevisao').value,
+            hot_case: document.getElementById('editHot').value
+        };
+
+        try {
+            const res = await fetch(`/api/propostas/${id}`, {
+                method: 'PUT', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            
+            if(res.ok) {
+                alert('Proposta atualizada com sucesso!');
+                modalProp.hide();
+                carregarPropostas(); 
+            } else {
+                alert('Erro ao salvar no servidor.');
+            }
+        } catch(err) { alert('Erro de conexão ao salvar proposta.'); }
+    }
+
+    window.excluirProposta = async function(id) {
+        if(confirm("🚨 ATENÇÃO!\nTem certeza que deseja excluir esta proposta PERMANENTEMENTE?\nEssa ação não poderá ser desfeita.")) {
+            try {
+                const res = await fetch(`/api/propostas/${id}`, {
+                    method: 'DELETE'
                 });
-            } catch(e) {
-                console.error("Erro ao carregar", e);
-                document.querySelector('#tabelaDados tbody').innerHTML = "<tr><td colspan='5' style='color:red;'>Erro ao carregar os dados. Verifique se publicou uma Nova Implantação no Apps Script.</td></tr>";
+                
+                if(res.ok) {
+                    alert('Proposta excluída permanentemente com sucesso!');
+                    carregarPropostas(); 
+                } else {
+                    alert('Erro ao excluir a proposta no servidor.');
+                }
+            } catch(err) { 
+                alert('Erro de conexão ao tentar excluir a proposta.'); 
             }
         }
+    }
 
-        carregarDados();
-    </script>
+    // ==========================================
+    // NOVA LÓGICA: GESTÃO DE LINKS DO DROPBOX
+    // ==========================================
+
+    async function carregarListaModelos() {
+        const tbody = document.getElementById('tabelaModelosLinks');
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center">Carregando modelos...</td></tr>';
+        
+        // Sempre força a recarregar as opções do banco para ter a lista mais fresca
+        await carregarOpcoesGerais(); 
+        
+        tbody.innerHTML = '';
+        
+        if (listaModelosGlobal.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Nenhum modelo cadastrado.</td></tr>';
+            return;
+        }
+
+        listaModelosGlobal.forEach(m => {
+            const linkAtual = m.link_dropbox || '';
+            const statusLink = linkAtual ? `<a href="${linkAtual}" target="_blank" class="text-success text-decoration-none">✅ Cadastrado (Ver)</a>` : `<span class="text-danger">❌ Sem link</span>`;
+            
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="text-center">${m.id}</td>
+                <td class="fw-bold">${m.nome}</td>
+                <td>
+                    <input type="url" class="form-control form-control-sm" id="inputLink_${m.id}" value="${linkAtual}" placeholder="Cole o link do Dropbox aqui...">
+                    <div class="mt-1 small">${statusLink}</div>
+                </td>
+                <td class="text-center">
+                    <button class="btn btn-sm btn-success w-100" onclick="salvarLinkModelo(${m.id})">💾 Salvar Link</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    window.salvarLinkModelo = async function(idModelo) {
+        const novoLink = document.getElementById(`inputLink_${idModelo}`).value.trim();
+
+        try {
+            const res = await fetch(`/api/modelos/${idModelo}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ link_dropbox: novoLink })
+            });
+
+            if (res.ok) {
+                alert('✅ Link do catálogo atualizado com sucesso!');
+                carregarListaModelos(); // Recarrega para atualizar os ícones Visuais
+            } else {
+                alert('❌ Erro ao salvar o link no banco.');
+            }
+        } catch (e) {
+            alert('❌ Erro de conexão com o servidor.');
+        }
+    }
+
+
+    initAdmin();
+
+</script>
+
 </body>
 </html>
